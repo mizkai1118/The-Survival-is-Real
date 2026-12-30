@@ -17,7 +17,12 @@ Status: Open, Ready to test, Done.
 - **Cause (from Meitou 0.56.0 source):** The game applies a mod's speed limit only out of combat (`SpeedCaps.Apply`).
 - **Planned fix:** Use a Harmony patch so the exhausted limit also works in combat (`MovementSystem.PathSpeed` and `SteerToAim`).
 - **Test:** Chase and be chased until stamina is empty. Both sides must slow to a walk.
+<<<<<<< Updated upstream
 - **Status:** Open
+=======
+- **Status:** Code written (v0.3.4), waiting for the GitHub build and a game test
+- **Retest note (Dec 30):** NPCs still ran at zero stamina, but GitHub and the last shared build were 0.3.2, without this fix.
+>>>>>>> Stashed changes
 
 ### 2. Stamina bar flickers (major bug)
 - **Report:** While running, the bar sometimes flickers on and off.
@@ -45,6 +50,11 @@ Status: Open, Ready to test, Done.
 - **Wanted:** A setting to choose "Genshin style" (beside the character) or "Portrait Side Bar" (right beside the portrait, so the view is not covered).
 - **First check:** Whether Meitou lets a mod find where the portraits are on screen.
 - **Test:** Switch the setting, change interface scale, select different characters.
+- **Status:** Open
+
+### 6. Walk mode is ignored in combat (to decide)
+- **Report:** A character set to walk still runs automatically in combat.
+- **To decide:** Should walk mode be kept during fights, or is it enough that characters walk when stamina is empty?
 - **Status:** Open
 
 ## Noticed by Claude in the code (not reported, not tested)

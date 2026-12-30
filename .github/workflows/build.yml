@@ -1,0 +1,26 @@
+name: Build mod
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+      - run: dotnet build Source/SurvivalNeeds.csproj -c Release
+      - name: Collect the mod files
+        shell: pwsh
+        run: |
+          $from = if (Test-Path "The Survival is Real/meitou.json") { "The Survival is Real" } else { "." }
+          $to = "out/The Survival is Real"
+          New-Item -ItemType Directory -Force $to | Out-Null
+          Copy-Item "$from/meitou.json", "$from/drinkables.txt", "$from/The Survival is Real.mod" $to
+          Copy-Item "$from/textures" $to -Recurse
+          Copy-Item "Source/bin/Release/net11.0/SurvivalNeeds.dll" $to
+      - uses: actions/upload-artifact@v4
+        with:
+          name: The Survival is Real
+          path: out

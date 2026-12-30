@@ -1,0 +1,6 @@
+This is the complete 0.3.4 project. It has no SurvivalNeeds.dll yet, so do not put it in Kenshi\mods.
+
+1. Upload these files to your GitHub 0.3.4 branch (textures are unchanged and already there).
+2. Open the Actions tab and wait for "Build mod".
+3. Download "The Survival is Real" under Artifacts.
+4. Put THAT folder in Kenshi\mods.

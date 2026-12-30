@@ -1,2 +1,6 @@
+<<<<<<< Updated upstream
 { "id": "survivalneeds", "version": "0.3.2", "apiVersion": 11, "gameVersion": ">=0.56.0",
+=======
+{ "id": "survivalneeds", "version": "0.3.6", "apiVersion": 11, "gameVersion": ">=0.56.0",
+>>>>>>> Stashed changes
   "assemblies": ["SurvivalNeeds.dll"], "entry": "SurvivalNeeds.Mod" }

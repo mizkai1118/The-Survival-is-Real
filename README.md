@@ -3,13 +3,14 @@
 Thirst, stamina, fatigue and soreness for Kenshi on Meitou Client (0.56.0 or newer).
 
 ## Install
-Copy the `The Survival is Real` folder into `Kenshi\mods`, then enable it in the launcher.
+Put these files in `Kenshi\mods\The Survival is Real`, then enable the mod in the launcher.
+`meitou.json` and `SurvivalNeeds.dll` must be directly inside that folder.
 
 ## Folders
-| Folder | Contents |
+| Place | Contents |
 |---|---|
-| `The Survival is Real/` | The mod you install |
-| `The Survival is Real/textures/` | Stamina bar and panel images |
+| Main folder | `SurvivalNeeds.dll`, `meitou.json`, `drinkables.txt`, the `.mod` file |
+| `textures/` | Stamina bar and panel images |
 | `Source/` | C# code, `PLAN.md` and `feedback.md` |
 
 ## Build
