@@ -39,7 +39,7 @@ public sealed class Hud(string folder, Shared shared) : IUiExtension
             var pos = centre + new Vector2(body * 0.28f, -height / 2) + new Vector2(set.ArcX, set.ArcY);
             if (pos.X < 0 || pos.Y < -height || pos.X > f.ScreenSize.X || pos.Y > f.ScreenSize.Y) continue;
             string image = $"stamina_{Math.Clamp((int)(n.Athletics / 20), 0, 4)}_{(int)Math.Ceiling(n.Stamina / 5):00}.png";
-            marks.Add(new Mark(pos, height, Path.Combine(folder, image)));
+            marks.Add(new Mark(pos, height, Path.Combine(folder, "textures", image)));
             if (marks.Count >= 80) break;
         }
         _marks = [.. marks];
@@ -76,7 +76,7 @@ public sealed class Hud(string folder, Shared shared) : IUiExtension
             var root = new UiNode(r.Key("panel")) { Placement = new(240, 96, Left: 12, Top: 220) };
             if (!shared.View.TryGetValue(_shown, out var n) || !shared.Set.Panel)
                 return new UiNode(r.Key("panel")) { Placement = new(0, 0) };
-            string art = Path.Combine(folder, "ui.png");
+            string art = Path.Combine(folder, "textures", "ui.png");
             if (File.Exists(art))
                 root.Children.Add(new UiNode(r.Key("art"), UiNodeKind.Image) { Image = art, Placement = UiPlacement.Fill });
             (string, float)[] rows = [("Water", n.Water), ("Fatigue", n.Fatigue), ("Soreness", n.Soreness)];
