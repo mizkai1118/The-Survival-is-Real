@@ -98,3 +98,5 @@ Tea lowers fatigue. Coffee raises it (as requested). Energy drink refills stamin
   Endurance bar removed. These replace the earlier stamina and exhausted rules above.
 - v0.3.1: gauge no longer divided by UI scale (was drawn too far and too big); left/right and up/down settings in source.
   The shipped DLL was patched by hand for the position fix only; rebuild to get the two settings (untested in game).
+
+- v0.3.2: files reorganized; images moved to textures/. DLL patched by hand for the new image paths (untested in game).
