@@ -8,6 +8,8 @@ Status: Open, Ready to test, Done.
 | Item | Version | Result |
 |---|---|---|
 | Stamina bar too far from the character | v0.3.1 | Done, confirmed in game |
+| Texture folder and tidy files | v0.3.2 | Done, confirmed in game |
+| Images missing in v0.3.2 | v0.3.2 | Works with mod files directly in the mod folder |
 
 ## Open, in priority order
 
@@ -17,12 +19,13 @@ Status: Open, Ready to test, Done.
 - **Cause (from Meitou 0.56.0 source):** The game applies a mod's speed limit only out of combat (`SpeedCaps.Apply`).
 - **Planned fix:** Use a Harmony patch so the exhausted limit also works in combat (`MovementSystem.PathSpeed` and `SteerToAim`).
 - **Test:** Chase and be chased until stamina is empty. Both sides must slow to a walk.
-- **Status:** Open
+- **Status:** Code written (v0.3.4), waiting for the GitHub build and a game test
 
 ### 2. Stamina bar flickers (major bug)
 - **Report:** While running, the bar sometimes flickers on and off.
 - **Wanted:** A steady bar while stamina is used by running, jogging and combat.
 - **First check:** Two possible causes, neither confirmed: a new image loading each time the level changes, or stamina moving around the "full" point where the bar hides.
+- **Found in Meitou 0.56.0 docs:** An image shows nothing until it has loaded on its first draw, which fits the first cause.
 - **Test:** Jog, sprint and fight while zoomed in and out.
 - **Status:** Open
 
@@ -36,12 +39,7 @@ Status: Open, Ready to test, Done.
 - **To decide:** Hold the keys, or press once for on and again for off.
 - **Status:** Open
 
-### 5. Texture folder and tidy file layout (minor, do before item 6)
-- **Wanted:** Images in their own folder, for example `Mod/textures/`, and organized mod files.
-- **Test:** The mod still loads and every bar and panel image appears.
-- **Status:** Ready to test (v0.3.2)
-
-### 6. Portrait Side Bar stamina (new feature, large)
+### 5. Portrait Side Bar stamina (new feature, large)
 - **Wanted:** A setting to choose "Genshin style" (beside the character) or "Portrait Side Bar" (right beside the portrait, so the view is not covered).
 - **First check:** Whether Meitou lets a mod find where the portraits are on screen.
 - **Test:** Switch the setting, change interface scale, select different characters.

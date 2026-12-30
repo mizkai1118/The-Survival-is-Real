@@ -3,9 +3,12 @@
     <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <MeitouDir Condition="'$(MeitouDir)'==''">C:\Games\Meitou</MeitouDir>
   </PropertyGroup>
-  <ItemGroup>
+  <!-- Without a game folder, build against Meitou's reference package (used by the GitHub build). -->
+  <ItemGroup Condition="'$(MeitouDir)'==''">
+    <PackageReference Include="Meitou.References" Version="0.56.0" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MeitouDir)'!=''">
     <Reference Include="$(MeitouDir)\MeitouClient.dll;$(MeitouDir)\Meitou.Simulation.dll;$(MeitouDir)\Meitou.Core.dll;$(MeitouDir)\Meitou.Data.dll;$(MeitouDir)\0Harmony.dll" Private="false" />
   </ItemGroup>
 </Project>

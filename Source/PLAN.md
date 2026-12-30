@@ -100,3 +100,5 @@ Tea lowers fatigue. Coffee raises it (as requested). Energy drink refills stamin
   The shipped DLL was patched by hand for the position fix only; rebuild to get the two settings (untested in game).
 
 - v0.3.2: files reorganized; images moved to textures/. DLL patched by hand for the new image paths (untested in game).
+
+- v0.3.4: exhausted characters are held to walking in combat too (Harmony patch); GitHub build added (untested).

@@ -1,3 +1,4 @@
+using HarmonyLib;
 using Meitou.Data;
 using Meitou.Data.Fcs;
 using Meitou.Data.World;
@@ -5,6 +6,7 @@ using Meitou.Game.Ui;
 using Meitou.Modding;
 using Meitou.Simulation;
 using Meitou.Simulation.Items;
+using Meitou.Simulation.Movement;
 
 namespace SurvivalNeeds;
 
@@ -54,6 +56,7 @@ public sealed class Mod : IMod, IModDataPhase
     {
         var shared = new Shared();
         c.AddSettings(shared.Set);
+        c.Harmony.PatchAll(typeof(Mod).Assembly);
         var meters = new[] { c.AddMedicalMeter("Water"), c.AddMedicalMeter("Fatigue") };
         var effects = Effects.Register(c);
         c.AddSystem("needs", ctx => new NeedsSystem(ctx, shared, meters, effects), SystemAnchor.End);
@@ -82,5 +85,16 @@ public sealed class Mod : IMod, IModDataPhase
         var hud = new Hud(c.Folder, shared);
         c.AddUi(hud);
         c.AddFrame(hud.Frame);
+    }
+}
+
+// The game applies a mod's speed cap only out of combat. This applies our exhausted cap in combat too.
+[HarmonyPatch(typeof(MovementSystem), "PathSpeed")]
+static class ExhaustedInCombat
+{
+    static void Postfix(CharacterCold cold, ref float __result)
+    {
+        if (cold.InCombat && cold.SpeedCaps.All.TryGetValue("survivalneeds.pace", out var cap))
+            __result = Math.Min(__result, cap);
     }
 }
