@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <MeitouDir Condition="'$(MeitouDir)'==''">C:\Games\Meitou</MeitouDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(MeitouDir)\MeitouClient.dll;$(MeitouDir)\Meitou.Simulation.dll;$(MeitouDir)\Meitou.Core.dll;$(MeitouDir)\Meitou.Data.dll;$(MeitouDir)\0Harmony.dll" Private="false" />
+  </ItemGroup>
+</Project>
