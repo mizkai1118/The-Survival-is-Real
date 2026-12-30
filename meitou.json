@@ -1,0 +1,2 @@
+{ "id": "survivalneeds", "version": "0.3.1", "apiVersion": 11, "gameVersion": ">=0.56.0",
+  "assemblies": ["SurvivalNeeds.dll"], "entry": "SurvivalNeeds.Mod" }
